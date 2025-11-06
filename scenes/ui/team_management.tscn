@@ -1,0 +1,1733 @@
+[gd_scene load_steps=21 format=3 uid="uid://bomyb5x4hhgpv"]
+
+[ext_resource type="Texture2D" uid="uid://0gsvvt47gsia" path="res://imports/textures/team_manager/Pitch 2 1.png" id="1_gt3wj"]
+[ext_resource type="FontFile" uid="uid://dh4gaaqxn1b0x" path="res://imports/fonts/BigShoulders_18pt-SemiBold.ttf" id="1_kfd1q"]
+[ext_resource type="Script" path="res://scripts/ui/Lineup.cs" id="2_pkjg1"]
+[ext_resource type="Texture2D" uid="uid://bjqjelf3wk02k" path="res://imports/textures/global/8b12059fb898b5a752b28b13db6fb51ee977d467.png" id="3_x0kjq"]
+[ext_resource type="Texture2D" uid="uid://em84tbysq6f0" path="res://imports/textures/global/Coin Icon.png" id="4_scm0m"]
+[ext_resource type="Texture2D" uid="uid://br6gxtjcodsuw" path="res://imports/textures/global/Money icon 2.png" id="5_huwu2"]
+[ext_resource type="Texture2D" uid="uid://dc4pkwtx2g1b2" path="res://imports/textures/global/arrow-right.png" id="6_h8ybs"]
+[ext_resource type="Texture2D" uid="uid://d0pk7ynw33xsp" path="res://imports/textures/global/profile.png" id="6_o6bf0"]
+[ext_resource type="PackedScene" uid="uid://xr8vwnhvu4fv" path="res://scenes/ui/reverse_chamfered_container.tscn" id="8_m8upo"]
+[ext_resource type="Texture2D" uid="uid://csd2w7rqiafkd" path="res://imports/textures/global/Rectangle 62.png" id="8_uyb82"]
+[ext_resource type="Shader" path="res://lookdev/shaders/chamfered_corner.gdshader" id="9_yyl6h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kkar0"]
+bg_color = Color(0, 0, 0, 0.305882)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_877pj"]
+content_margin_left = 50.0
+content_margin_top = 50.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yd471"]
+bg_color = Color(0.117647, 0.521569, 0.996078, 1)
+border_width_left = 12
+border_width_top = 6
+border_width_right = 12
+border_width_bottom = 50
+border_color = Color(0.00784314, 0.0784314, 0.164706, 1)
+border_blend = true
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+corner_detail = 20
+
+[sub_resource type="Theme" id="Theme_ayp64"]
+Button/font_sizes/font_size = 40
+Button/fonts/font = ExtResource("1_kfd1q")
+Button/styles/normal = SubResource("StyleBoxFlat_kkar0")
+HBoxContainer/constants/separation = 15
+Label/font_sizes/font_size = 70
+Label/fonts/font = ExtResource("1_kfd1q")
+Label/styles/normal = SubResource("StyleBoxFlat_877pj")
+Panel/styles/panel = SubResource("StyleBoxFlat_yd471")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pj8px"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fip33"]
+bg_color = Color(0.6, 0.6, 0.6, 0.141176)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ahtc"]
+resource_local_to_scene = true
+shader = ExtResource("9_yyl6h")
+shader_parameter/cut_size = 190.0
+shader_parameter/chamfer_smoothness = 2.0
+shader_parameter/bevel_angle = 0.663
+shader_parameter/bg_color = Color(0.117647, 0.521569, 0.996078, 1)
+shader_parameter/enable_texture_overlay = false
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(555, 600)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hqc8"]
+bg_color = Color(0.117647, 0.521569, 0.996078, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p5gkg"]
+resource_local_to_scene = true
+shader = ExtResource("9_yyl6h")
+shader_parameter/cut_size = 20.0
+shader_parameter/chamfer_smoothness = 2.0
+shader_parameter/bevel_angle = 0.7854
+shader_parameter/bg_color = Color(1, 1, 1, 1)
+shader_parameter/enable_texture_overlay = false
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(1920, 1080)
+
+[node name="MainUI" type="Control" node_paths=PackedStringArray("fvContainer", "svContainer", "tvContainer", "ftvContainer", "fthvContainer")]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ayp64")
+script = ExtResource("2_pkjg1")
+fvContainer = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK")
+svContainer = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF")
+tvContainer = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF")
+ftvContainer = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF")
+fthvContainer = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR")
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_right = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_x0kjq")
+expand_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pj8px")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 80
+alignment = 2
+
+[node name="Coins" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "340,000"
+icon = ExtResource("4_scm0m")
+expand_icon = true
+
+[node name="Fiat" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "N60,000"
+icon = ExtResource("5_huwu2")
+expand_icon = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(70, 50)
+layout_mode = 2
+icon = ExtResource("6_h8ybs")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "[center][b]Team Management[/b][/center]"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(1300, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/separation = 75
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(1250, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Panel" type="PanelContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fip33")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = -93
+
+[node name="Lineup" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Line Ups"
+
+[node name="Tactics" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Tactics"
+
+[node name="Reserves" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Reserves"
+
+[node name="Inventory" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Inventory"
+
+[node name="Club HQ" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Club HQ"
+
+[node name="Club Stats" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Club Stats"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(1400, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 10
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2"]
+custom_minimum_size = Vector2(0, 780)
+layout_mode = 2
+texture = ExtResource("1_gt3wj")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 140
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = -10
+
+[node name="GK" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -310.0
+offset_right = 100.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK/VBoxContainer2"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK/VBoxContainer2/VBoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_4ahtc")
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK/VBoxContainer2/VBoxContainer/Card"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK/VBoxContainer2/VBoxContainer/Card/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK/VBoxContainer2/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CF | 70"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK/VBoxContainer2/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Nasiru Aliu[/b]"
+fit_content = true
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK/VBoxContainer2/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK/VBoxContainer2/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK/VBoxContainer2/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK/VBoxContainer2/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Player Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/GK/VBoxContainer2"]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_uyb82")
+expand_mode = 1
+
+[node name="DEF" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF"]
+layout_mode = 2
+offset_top = -70.0
+offset_right = 200.0
+offset_bottom = 261.0
+grow_horizontal = 2
+size_flags_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer/VBoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_4ahtc")
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer/VBoxContainer/Card"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer/VBoxContainer/Card/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CF | 70"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Nasiru Aliu[/b]"
+fit_content = true
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Player Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer"]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_uyb82")
+expand_mode = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF"]
+layout_mode = 2
+offset_top = 90.0
+offset_right = 200.0
+offset_bottom = 439.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer2"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer2/VBoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_4ahtc")
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer2/VBoxContainer/Card"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer2/VBoxContainer/Card/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer2/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CF | 70"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer2/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Nasiru Aliu[/b]"
+fit_content = true
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer2/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer2/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer2/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer2/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Player Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer2"]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_uyb82")
+expand_mode = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF"]
+layout_mode = 2
+offset_top = 260.0
+offset_right = 200.0
+offset_bottom = 609.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer3"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer3/VBoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_4ahtc")
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer3/VBoxContainer/Card"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer3/VBoxContainer/Card/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer3/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CF | 70"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer3/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Nasiru Aliu[/b]"
+fit_content = true
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer3/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer3/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer3/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer3/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Player Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEF/VBoxContainer3"]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_uyb82")
+expand_mode = 1
+
+[node name="DEFMF" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF"]
+layout_mode = 2
+offset_right = 200.0
+offset_bottom = 342.0
+grow_horizontal = 2
+size_flags_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer/VBoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_4ahtc")
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer/VBoxContainer/Card"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer/VBoxContainer/Card/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CF | 70"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Nasiru Aliu[/b]"
+fit_content = true
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Nasiru Aliu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer"]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_uyb82")
+expand_mode = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF"]
+layout_mode = 2
+offset_top = 160.0
+offset_right = 200.0
+offset_bottom = 509.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer3"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer3/VBoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_4ahtc")
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer3/VBoxContainer/Card"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer3/VBoxContainer/Card/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer3/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CF | 70"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer3/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Nasiru Aliu[/b]"
+fit_content = true
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer3/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer3/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer3/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer3/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Nasiru Aliu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/DEFMF/VBoxContainer3"]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_uyb82")
+expand_mode = 1
+
+[node name="MF" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF"]
+layout_mode = 1
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 192.0
+size_flags_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer/VBoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_4ahtc")
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer/VBoxContainer/Card"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer/VBoxContainer/Card/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CF | 70"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Nasiru Aliu[/b]"
+fit_content = true
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Player Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer"]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_uyb82")
+expand_mode = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -320.0
+offset_bottom = 22.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer2"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer2/VBoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_4ahtc")
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer2/VBoxContainer/Card"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer2/VBoxContainer/Card/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer2/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CF | 70"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer2/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Nasiru Aliu[/b]"
+fit_content = true
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer2/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer2/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer2/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer2/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Player Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer2"]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_uyb82")
+expand_mode = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -50.0
+offset_right = 200.0
+offset_bottom = 299.0
+grow_vertical = 2
+size_flags_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer3"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer3/VBoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_4ahtc")
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer3/VBoxContainer/Card"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer3/VBoxContainer/Card/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer3/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CF | 70"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer3/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Nasiru Aliu[/b]"
+fit_content = true
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer3/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer3/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer3/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer3/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Player Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/MF/VBoxContainer3"]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_uyb82")
+expand_mode = 1
+
+[node name="STR" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = -30.0
+offset_bottom = 312.0
+grow_horizontal = 0
+size_flags_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer/VBoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_4ahtc")
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer/VBoxContainer/Card"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer/VBoxContainer/Card/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CF | 70"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Nasiru Aliu[/b]"
+fit_content = true
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Nasiru Aliu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer"]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_uyb82")
+expand_mode = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -174.5
+offset_bottom = 174.5
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_vertical = 2
+theme_override_constants/separation = -8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer3"]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer3/VBoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_4ahtc")
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer3/VBoxContainer/Card"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer3/VBoxContainer/Card/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer3/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "CF | 70"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer3/VBoxContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[b]Nasiru Aliu[/b]"
+fit_content = true
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer3/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer3/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer3/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer3/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Nasiru Aliu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/TextureRect/MarginContainer/HBoxContainer/STR/VBoxContainer3"]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_uyb82")
+expand_mode = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 10
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 3
+
+[node name="reverseChamferedContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer" instance=ExtResource("8_m8upo")]
+material = SubResource("ShaderMaterial_p5gkg")
+custom_minimum_size = Vector2(300, 500)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+Bounds = Vector2(300, 500)
+CutSize = 74.9
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 3
+theme_override_constants/separation = 31
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Nasiru Aliu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel2/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Player Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel3" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel3/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel3/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Nasiru Aliu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel4" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel4/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel4/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Player Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel5" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel5/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel5/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Nasiru Aliu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel6" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel6"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel6/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel6/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Player Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel7" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel7/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel7/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Nasiru Aliu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel8" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel8/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel8/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Player Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel9" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer"]
+clip_children = 2
+custom_minimum_size = Vector2(120, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel9"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -26
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel9/VBoxContainer"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+size_flags_stretch_ratio = 1.29
+texture = ExtResource("6_o6bf0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/reverseChamferedContainer/ScrollContainer/VBoxContainer/Panel9/VBoxContainer"]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_4hqc8")
+text = "Nasiru Aliu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

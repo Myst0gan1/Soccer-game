@@ -1,0 +1,304 @@
+[gd_scene load_steps=8 format=3 uid="uid://bvra003ywymxs"]
+
+[ext_resource type="Texture2D" uid="uid://bjqjelf3wk02k" path="res://imports/textures/global/8b12059fb898b5a752b28b13db6fb51ee977d467.png" id="1_eyu2s"]
+
+[sub_resource type="Resource" id="Resource_sfr6b"]
+metadata/__load_path__ = "res://scenes/UI dev/images/icon.svg"
+
+[sub_resource type="Resource" id="Resource_nmiih"]
+metadata/__load_path__ = "res://scenes/UI dev/images/icon.svg"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y8ndu"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_esgv7"]
+metadata/__load_path__ = "res://scenes/UI dev/images/icon.svg"
+
+[sub_resource type="Resource" id="Resource_ajfgi"]
+metadata/__load_path__ = "res://scenes/UI dev/images/icon.svg"
+
+[sub_resource type="Resource" id="Resource_7iffj"]
+metadata/__load_path__ = "res://scenes/UI dev/images/icon.svg"
+
+[node name="myWallet" type="Control"]
+custom_minimum_size = Vector2(1152, 648)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="popmargC" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(800, 360)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="popmargC"]
+custom_minimum_size = Vector2(800, 360)
+layout_mode = 2
+texture = ExtResource("1_eyu2s")
+
+[node name="menumargC" type="MarginContainer" parent="popmargC"]
+custom_minimum_size = Vector2(900, 243)
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 120
+
+[node name="VBoxContainer" type="VBoxContainer" parent="popmargC/menumargC"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="popmargC/menumargC/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="Button" type="Button" parent="popmargC/menumargC/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(80, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "<----"
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "MY WALLET"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 60
+
+[node name="Control" type="Control" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="MalcomhboxContainer" type="HBoxContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CoinIcon" type="TextureRect" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/MalcomhboxContainer"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+texture = SubResource("Resource_sfr6b")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/MalcomhboxContainer"]
+custom_minimum_size = Vector2(78, 14)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "340,000,000"
+
+[node name="MalcomhboxContainer2" type="HBoxContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 12
+
+[node name="MoneyIcon" type="TextureRect" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/MalcomhboxContainer2"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+texture = SubResource("Resource_nmiih")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/MalcomhboxContainer2"]
+custom_minimum_size = Vector2(78, 14)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "60,000.00"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="popmargC/menumargC/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 100
+
+[node name="Control" type="Control" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2"]
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+text = "mes
+
+3 points for 3 player games
+
+4 points for 4 player games
+
+Meanwhile;
+
+For games lost;
+.
+Recent Transactions"
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+theme_override_constants/margin_left = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Button5" type="Button" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_y8ndu")
+alignment = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/MarginContainer/HBoxContainer/Button5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/MarginContainer/HBoxContainer/Button5/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "DAILY"
+
+[node name="Button6" type="Button" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_y8ndu")
+alignment = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/MarginContainer/HBoxContainer/Button6"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/MarginContainer/HBoxContainer/Button6/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "WEEKLY"
+
+[node name="Button7" type="Button" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_y8ndu")
+alignment = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/MarginContainer/HBoxContainer/Button7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/ScrollContainer/VBoxContainer/MarginContainer/HBoxContainer/Button7/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "MONTHLY"
+
+[node name="MarginContainerMalcom" type="MarginContainer" parent="popmargC"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+
+[node name="MalcomhboxContainer" type="HBoxContainer" parent="popmargC/MarginContainerMalcom"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ProfileIcon" type="TextureRect" parent="popmargC/MarginContainerMalcom/MalcomhboxContainer"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = SubResource("Resource_esgv7")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="popmargC/MarginContainerMalcom/MalcomhboxContainer"]
+custom_minimum_size = Vector2(78, 14)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Hi, Malcom"
+
+[node name="MarginContainerCoin" type="MarginContainer" parent="popmargC"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/margin_left = 400
+theme_override_constants/margin_top = 16
+
+[node name="MalcomhboxContainer" type="HBoxContainer" parent="popmargC/MarginContainerCoin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CoinIcon" type="TextureRect" parent="popmargC/MarginContainerCoin/MalcomhboxContainer"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = SubResource("Resource_ajfgi")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="popmargC/MarginContainerCoin/MalcomhboxContainer"]
+custom_minimum_size = Vector2(78, 14)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "340,000,000"
+
+[node name="MarginContainerNaira" type="MarginContainer" parent="popmargC"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 44
+
+[node name="MalcomhboxContainer" type="HBoxContainer" parent="popmargC/MarginContainerNaira"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MoneyIcon" type="TextureRect" parent="popmargC/MarginContainerNaira/MalcomhboxContainer"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = SubResource("Resource_7iffj")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="popmargC/MarginContainerNaira/MalcomhboxContainer"]
+custom_minimum_size = Vector2(78, 14)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "60,000.00"

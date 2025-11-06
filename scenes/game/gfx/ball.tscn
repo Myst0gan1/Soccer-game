@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://67mp46735mtc"]
+
+[ext_resource type="PackedScene" uid="uid://m6smucm4w0i6" path="res://imports/models/props/ball/soccer-player.glb" id="1_knnh4"]
+
+[node name="Ball" instance=ExtResource("1_knnh4")]

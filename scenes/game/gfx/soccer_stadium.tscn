@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://do6kmoou1j771"]
+
+[ext_resource type="PackedScene" uid="uid://dwqsxek33t32j" path="res://imports/models/soccer-stadium/soccer-stadium.glb" id="1_gn7fp"]
+
+[node name="soccer-stadium" instance=ExtResource("1_gn7fp")]
+
+[node name="Field" parent="Stadium" index="4"]
+visible = false

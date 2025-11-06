@@ -1,0 +1,131 @@
+[gd_scene load_steps=7 format=3 uid="uid://dsduhmwsmd016"]
+
+[ext_resource type="Script" uid="uid://31fia83f7bto" path="res://scripts/ui/Login.gd" id="1_101qs"]
+[ext_resource type="Texture2D" uid="uid://bm3f3l38xhd7s" path="res://imports/textures/global/Splash Screen.png" id="2_0y1kt"]
+[ext_resource type="Texture2D" uid="uid://cg0w8frsltwfa" path="res://imports/textures/global/Superballpng.png" id="3_mryl6"]
+
+[sub_resource type="Animation" id="Animation_o016b"]
+resource_name = "Fade"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2.06667, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_60eme"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nyxeh"]
+_data = {
+&"Fade": SubResource("Animation_o016b"),
+&"RESET": SubResource("Animation_60eme")
+}
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="popmargC" type="MarginContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_101qs")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="popmargC"]
+custom_minimum_size = Vector2(800, 360)
+layout_mode = 2
+texture = ExtResource("2_0y1kt")
+
+[node name="menumargC" type="MarginContainer" parent="popmargC/NinePatchRect"]
+layout_mode = 2
+offset_left = 438.0
+offset_top = 238.0
+offset_right = 714.0
+offset_bottom = 410.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="popmargC/NinePatchRect/menumargC"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+
+[node name="TextureRect" type="TextureRect" parent="popmargC/NinePatchRect/menumargC/VBoxContainer"]
+custom_minimum_size = Vector2(276, 172)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_mryl6")
+expand_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="popmargC"]
+libraries = {
+&"": SubResource("AnimationLibrary_nyxeh")
+}
+autoplay = "Fade"
+
+[node name="ColorRect" type="ColorRect" parent="popmargC"]
+visible = false
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_0y1kt")
+expand_mode = 3
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.470588)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer"]
+layout_mode = 2
+texture = ExtResource("3_mryl6")

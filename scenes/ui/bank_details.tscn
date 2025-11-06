@@ -1,0 +1,345 @@
+[gd_scene load_steps=7 format=3 uid="uid://cnkyknccucgxu"]
+
+[ext_resource type="Texture2D" uid="uid://bjqjelf3wk02k" path="res://imports/textures/global/8b12059fb898b5a752b28b13db6fb51ee977d467.png" id="1_pj02j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sa111"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 5
+border_width_right = 3
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1rmp"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a43jm"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_be72l"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xjfbv"]
+
+[node name="BankDetails" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="popmargC" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(800, 360)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="popmargC"]
+custom_minimum_size = Vector2(800, 360)
+layout_mode = 2
+texture = ExtResource("1_pj02j")
+
+[node name="menumargC" type="MarginContainer" parent="popmargC"]
+custom_minimum_size = Vector2(900, 243)
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 120
+
+[node name="VBoxContainer" type="VBoxContainer" parent="popmargC/menumargC"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="popmargC/menumargC/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="Button" type="Button" parent="popmargC/menumargC/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(80, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "<----"
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "MY WALLET"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="popmargC/menumargC/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 70
+
+[node name="Control" type="Control" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Input your bank details to withdraw in NGN"
+
+[node name="MarginContainer6" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(450, 90)
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="Panel" type="Panel" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer6"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sa111")
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer6/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+
+[node name="Label" type="LineEdit" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer6/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_s1rmp")
+placeholder_text = "Account Name"
+flat = true
+caret_blink = true
+structured_text_bidi_override = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(450, 90)
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="Panel" type="Panel" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a43jm")
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_right = 3
+
+[node name="Label" type="OptionButton" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+flat = true
+selected = 0
+item_count = 5
+popup/item_0/text = "       Select Bank Name"
+popup/item_0/id = 0
+popup/item_0/disabled = true
+popup/item_1/text = "         GT Bank"
+popup/item_1/id = 1
+popup/item_2/text = "         Zenith Bank"
+popup/item_2/id = 2
+popup/item_3/text = "         First Bank"
+popup/item_3/id = 3
+popup/item_4/text = "         Opay"
+popup/item_4/id = 4
+
+[node name="MarginContainer7" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(450, 90)
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="Panel" type="Panel" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer7"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sa111")
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer7/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+
+[node name="Label" type="LineEdit" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer7/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_s1rmp")
+placeholder_text = "Account Number"
+flat = true
+caret_blink = true
+structured_text_bidi_override = 3
+
+[node name="MarginContainer4" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Button7" type="Button" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer4"]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_be72l")
+alignment = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer4/Button7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer4/Button7/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "UPDATE"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Input your wallet address (TRC20) to withdraw in TRX or USDT Tron."
+
+[node name="MarginContainer7" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer2"]
+custom_minimum_size = Vector2(450, 90)
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="Panel" type="Panel" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer7"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sa111")
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer7/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+
+[node name="Label" type="LineEdit" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer7/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_s1rmp")
+placeholder_text = "Wallet Address"
+flat = true
+caret_blink = true
+structured_text_bidi_override = 3
+
+[node name="MarginContainer4" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Button7" type="Button" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer4"]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_be72l")
+alignment = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer4/Button7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+
+[node name="Label" type="Label" parent="popmargC/menumargC/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer4/Button7/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "UPDATE"
+
+[node name="MarginContainerMalcom" type="MarginContainer" parent="popmargC"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+
+[node name="MalcomhboxContainer" type="HBoxContainer" parent="popmargC/MarginContainerMalcom"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ProfileIcon" type="TextureRect" parent="popmargC/MarginContainerMalcom/MalcomhboxContainer"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_xjfbv")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="popmargC/MarginContainerMalcom/MalcomhboxContainer"]
+custom_minimum_size = Vector2(78, 14)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Hi, Malcom"
+
+[node name="MarginContainerCoin" type="MarginContainer" parent="popmargC"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/margin_left = 400
+theme_override_constants/margin_top = 16
+
+[node name="MalcomhboxContainer" type="HBoxContainer" parent="popmargC/MarginContainerCoin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CoinIcon" type="TextureRect" parent="popmargC/MarginContainerCoin/MalcomhboxContainer"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_xjfbv")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="popmargC/MarginContainerCoin/MalcomhboxContainer"]
+custom_minimum_size = Vector2(78, 14)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "340,000,000"
+
+[node name="MarginContainerNaira" type="MarginContainer" parent="popmargC"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 44
+
+[node name="MalcomhboxContainer" type="HBoxContainer" parent="popmargC/MarginContainerNaira"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MoneyIcon" type="TextureRect" parent="popmargC/MarginContainerNaira/MalcomhboxContainer"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_xjfbv")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="popmargC/MarginContainerNaira/MalcomhboxContainer"]
+custom_minimum_size = Vector2(78, 14)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "60,000.00"

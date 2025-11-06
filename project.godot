@@ -1,0 +1,49 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="superball"
+run/main_scene="uid://ddk6s6cub6n07"
+config/features=PackedStringArray("4.3", "C#", "Mobile")
+boot_splash/bg_color=Color(0.14, 0.14, 0.14, 0)
+boot_splash/image="uid://b1io5clm5007a"
+config/icon="res://icon.svg"
+boot_splash/minimum_display_time=2
+
+[autoload]
+
+AppState="*res://scripts/autoload/AppState.cs"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/initial_screen=1
+window/size/always_on_top=true
+window/stretch/mode="canvas_items"
+
+[dotnet]
+
+project/assembly_name="superball"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/virtual_joystick/plugin.cfg")
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

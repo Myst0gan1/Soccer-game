@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://xr8vwnhvu4fv"]
+
+[ext_resource type="Shader" path="res://lookdev/shaders/reverse_chamfered_container.gdshader" id="1_0mkob"]
+[ext_resource type="Script" path="res://scripts/utils/ReverseChamfered.cs" id="2_ys8gj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xssk3"]
+shader = ExtResource("1_0mkob")
+shader_parameter/cut_size = 20.0
+shader_parameter/chamfer_smoothness = 2.0
+shader_parameter/bevel_angle = 0.7854
+shader_parameter/bg_color = Color(0.2, 0.2, 0.2, 1)
+shader_parameter/enable_texture_overlay = false
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 15.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(500, 500)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_whffr"]
+resource_local_to_scene = true
+shader = ExtResource("1_0mkob")
+shader_parameter/cut_size = 182.1
+shader_parameter/chamfer_smoothness = 2.0
+shader_parameter/bevel_angle = 0.7854
+shader_parameter/bg_color = Color(1, 1, 1, 0.12549)
+shader_parameter/enable_texture_overlay = false
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(1920, 1080)
+
+[node name="reverseChamferedContainer" type="Control"]
+material = SubResource("ShaderMaterial_xssk3")
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+script = ExtResource("2_ys8gj")
+CutSize = 182.1
+Color = Color(1, 1, 1, 0.12549)
+
+[node name="Card" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_whffr")
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.345098)

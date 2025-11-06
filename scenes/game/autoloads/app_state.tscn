@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://v72bgml4rnvl"]
+
+[node name="AppState" type="AppState"]

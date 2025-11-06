@@ -1,0 +1,96 @@
+[gd_scene load_steps=7 format=3 uid="uid://cnpq13ptdift7"]
+
+[ext_resource type="Shader" path="res://lookdev/shaders/chamfered_corner.gdshader" id="1_5odx4"]
+[ext_resource type="Script" path="res://scripts/utils/ChamferedRect.cs" id="1_whffr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4hbg7"]
+resource_local_to_scene = true
+shader = ExtResource("1_5odx4")
+shader_parameter/cut_size = 20.0
+shader_parameter/chamfer_smoothness = 2.0
+shader_parameter/bevel_angle = 0.7854
+shader_parameter/bg_color = Color(1, 1, 1, 1)
+shader_parameter/enable_texture_overlay = false
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(1920, 1080)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_078k7"]
+resource_local_to_scene = true
+shader = ExtResource("1_5odx4")
+shader_parameter/cut_size = 114.6
+shader_parameter/chamfer_smoothness = 22.3
+shader_parameter/bevel_angle = 0.7854
+shader_parameter/bg_color = Color(0, 0, 0, 0.5)
+shader_parameter/enable_texture_overlay = true
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = true
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(555, 600)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rsb2"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+shadow_size = 40
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_whffr"]
+resource_local_to_scene = true
+shader = ExtResource("1_5odx4")
+shader_parameter/cut_size = 114.6
+shader_parameter/chamfer_smoothness = 22.3
+shader_parameter/bevel_angle = 0.7854
+shader_parameter/bg_color = Color(1, 1, 1, 1)
+shader_parameter/enable_texture_overlay = false
+shader_parameter/texture_opacity = 0.22
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(555, 600)
+
+[node name="ChamferedContainer" type="Control"]
+material = SubResource("ShaderMaterial_4hbg7")
+custom_minimum_size = Vector2(500, 600)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 555.0
+offset_bottom = 600.0
+size_flags_horizontal = 6
+script = ExtResource("1_whffr")
+Bounds = Vector2(500, 600)
+CutSize = 114.6
+Smoothness = 22.3
+TextureOpacity = 0.22
+
+[node name="Shadow" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_078k7")
+custom_minimum_size = Vector2(500, 600)
+layout_mode = 0
+offset_left = 3.53553
+offset_top = 3.53553
+offset_right = 1003.54
+offset_bottom = 1003.54
+
+[node name="Panel" type="Panel" parent="."]
+custom_minimum_size = Vector2(555, 500)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -277.5
+offset_top = -500.0
+offset_right = 277.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3rsb2")
+
+[node name="Card" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_whffr")
+custom_minimum_size = Vector2(500, 600)
+layout_mode = 0
+offset_right = 555.0
+offset_bottom = 600.0

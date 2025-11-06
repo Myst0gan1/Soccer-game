@@ -1,0 +1,277 @@
+[gd_scene load_steps=16 format=3 uid="uid://cn4qhis2xuvjr"]
+
+[ext_resource type="FontFile" uid="uid://dh4gaaqxn1b0x" path="res://imports/fonts/BigShoulders_18pt-SemiBold.ttf" id="1_5atpo"]
+[ext_resource type="Script" path="res://scripts/ui/Lineup.cs" id="2_g8bvv"]
+[ext_resource type="Texture2D" uid="uid://bjqjelf3wk02k" path="res://imports/textures/global/8b12059fb898b5a752b28b13db6fb51ee977d467.png" id="3_axeh1"]
+[ext_resource type="Texture2D" uid="uid://em84tbysq6f0" path="res://imports/textures/global/Coin Icon.png" id="4_7412p"]
+[ext_resource type="Texture2D" uid="uid://br6gxtjcodsuw" path="res://imports/textures/global/Money icon 2.png" id="5_dgva6"]
+[ext_resource type="Texture2D" uid="uid://dc4pkwtx2g1b2" path="res://imports/textures/global/arrow-right.png" id="6_5m768"]
+[ext_resource type="Shader" path="res://lookdev/shaders/chamfered_corner.gdshader" id="7_3gshk"]
+[ext_resource type="Texture2D" uid="uid://c88gve85x4mss" path="res://imports/textures/global/Person.png" id="8_xa0sr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kkar0"]
+bg_color = Color(0, 0, 0, 0.305882)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_877pj"]
+content_margin_left = 50.0
+content_margin_top = 50.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yd471"]
+bg_color = Color(0.117647, 0.521569, 0.996078, 1)
+border_width_left = 12
+border_width_top = 6
+border_width_right = 12
+border_width_bottom = 50
+border_color = Color(0.00784314, 0.0784314, 0.164706, 1)
+border_blend = true
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+corner_detail = 20
+
+[sub_resource type="Theme" id="Theme_ayp64"]
+Button/font_sizes/font_size = 40
+Button/fonts/font = ExtResource("1_5atpo")
+Button/styles/normal = SubResource("StyleBoxFlat_kkar0")
+HBoxContainer/constants/separation = 15
+Label/font_sizes/font_size = 70
+Label/fonts/font = ExtResource("1_5atpo")
+Label/styles/normal = SubResource("StyleBoxFlat_877pj")
+Panel/styles/panel = SubResource("StyleBoxFlat_yd471")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pj8px"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fip33"]
+bg_color = Color(0.6, 0.6, 0.6, 0.141176)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fa74q"]
+resource_local_to_scene = true
+shader = ExtResource("7_3gshk")
+shader_parameter/cut_size = 114.6
+shader_parameter/chamfer_smoothness = 22.3
+shader_parameter/bevel_angle = 0.7854
+shader_parameter/bg_color = Color(0.117647, 0.52549, 1, 1)
+shader_parameter/enable_texture_overlay = false
+shader_parameter/texture_opacity = 0.22
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(555, 600)
+
+[node name="MainUI" type="Control"]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ayp64")
+script = ExtResource("2_g8bvv")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_right = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_axeh1")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pj8px")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 80
+alignment = 2
+
+[node name="Coins" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "340,000"
+icon = ExtResource("4_7412p")
+expand_icon = true
+
+[node name="Fiat" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "N60,000"
+icon = ExtResource("5_dgva6")
+expand_icon = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(70, 50)
+layout_mode = 2
+icon = ExtResource("6_5m768")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "[center][b]MARKETPLACE[/b][/center]"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(1300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 35
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(1250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Panel" type="PanelContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fip33")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = -93
+
+[node name="Lineup" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Line Ups"
+
+[node name="Tactics" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Tactics"
+
+[node name="Reserves" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Reserves"
+
+[node name="Inventory" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Inventory"
+
+[node name="Club HQ" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Club HQ"
+
+[node name="Club Stats" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Club Stats"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(1400, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 35
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer"]
+material = SubResource("ShaderMaterial_fa74q")
+custom_minimum_size = Vector2(590, 380)
+layout_mode = 2
+color = Color(0.117647, 0.52549, 1, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/Card/VBoxContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/Card/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(220, 35)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/bold_font_size = 24
+bbcode_enabled = true
+text = "[center][b]NASIRU STRIKER[/b][/center]"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/Card/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("8_xa0sr")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 35
+
+[node name="Card" type="ColorRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer2"]
+material = SubResource("ShaderMaterial_fa74q")
+custom_minimum_size = Vector2(590, 380)
+layout_mode = 2
+color = Color(0.117647, 0.52549, 1, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer2/Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

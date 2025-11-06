@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://nrxl5l4maux3"]
+
+[ext_resource type="Script" uid="uid://da5hjroq0iri8" path="res://scripts/ui/lobby_ui.gd" id="1_g5f1h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vlhd5"]
+bg_color = Color(0, 0, 0, 0.352941)
+
+[node name="LobbyUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g5f1h")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -242.0
+offset_top = -64.0
+offset_right = 242.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlhd5")
+
+[node name="Button" type="Button" parent="PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Find Match"
+
+[connection signal="pressed" from="PanelContainer/Button" to="." method="_on_button_pressed"]

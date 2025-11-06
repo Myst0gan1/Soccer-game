@@ -1,0 +1,164 @@
+[gd_scene load_steps=12 format=3 uid="uid://crw3urdca1gwk"]
+
+[ext_resource type="Script" path="res://scripts/ui/AuthUi.cs" id="2_xerep"]
+[ext_resource type="Texture2D" uid="uid://bm3f3l38xhd7s" path="res://imports/textures/global/Splash Screen.png" id="3_eo41x"]
+[ext_resource type="Texture2D" uid="uid://dts30ai3qc5kx" path="res://imports/textures/auth/icons8-google-32.png" id="3_w3v6e"]
+[ext_resource type="Texture2D" uid="uid://b6j2wvsc5nvlt" path="res://imports/textures/auth/icons8-apple-32.png" id="4_36a74"]
+[ext_resource type="Theme" uid="uid://c2mok1aq82vig" path="res://lookdev/themes/auth_ui.tres" id="4_gv5hh"]
+[ext_resource type="Texture2D" uid="uid://c6grrtv1u6ggl" path="res://imports/textures/auth/icons8-facebook-32.png" id="5_eo41x"]
+[ext_resource type="Texture2D" uid="uid://cg0w8frsltwfa" path="res://imports/textures/global/Superballpng.png" id="6_36a74"]
+[ext_resource type="Shader" path="res://lookdev/shaders/chamfered_corner.gdshader" id="6_gv5hh"]
+[ext_resource type="FontFile" uid="uid://gc2n0pkxu4sf" path="res://imports/fonts/Montserrat-Regular.ttf" id="10_xb5mo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_13rgd"]
+resource_local_to_scene = true
+shader = ExtResource("6_gv5hh")
+shader_parameter/cut_size = 114.6
+shader_parameter/chamfer_smoothness = 22.3
+shader_parameter/bevel_angle = 0.7854
+shader_parameter/bg_color = Color(1, 1, 1, 1)
+shader_parameter/enable_texture_overlay = false
+shader_parameter/texture_opacity = 0.22
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(555, 600)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_28edk"]
+
+[node name="AuthenticationUI" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_xerep")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_eo41x")
+expand_mode = 3
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0012, 0.00558667, 0.02, 0.627451)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 100
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="Logo" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(800, 800)
+layout_mode = 2
+texture = ExtResource("6_36a74")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("4_gv5hh")
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Card2" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+material = SubResource("ShaderMaterial_13rgd")
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Card2"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -21.5
+offset_right = 600.0
+offset_bottom = 21.5
+grow_vertical = 2
+text = "Sign in with Google"
+icon = ExtResource("3_w3v6e")
+alignment = 0
+expand_icon = true
+
+[node name="Card" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+material = SubResource("ShaderMaterial_13rgd")
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Card"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -21.5
+offset_right = 600.0
+offset_bottom = 21.5
+grow_vertical = 2
+text = "Sign in with Apple"
+icon = ExtResource("4_36a74")
+alignment = 0
+expand_icon = true
+
+[node name="Card3" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+material = SubResource("ShaderMaterial_13rgd")
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Card3"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -21.5
+offset_right = 250.0
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Sign in with Facebook"
+icon = ExtResource("5_eo41x")
+alignment = 0
+expand_icon = true
+
+[node name="Terms&Conditions" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("10_xb5mo")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_28edk")
+text = "Terms and Conditions"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Card2/Button" to="." method="AuthenticateWithGoogle"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Card/Button" to="." method="AuthenticateWithGoogle"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Card3/Button" to="." method="AuthenticateWithGoogle"]

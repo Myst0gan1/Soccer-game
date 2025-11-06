@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://b60ea2cpgrxb8"]
+
+[ext_resource type="Script" uid="uid://4tjryd331dxb" path="res://scripts/game/match_client.gd" id="1_sv5l7"]
+[ext_resource type="PackedScene" uid="uid://dos2fnrciliqp" path="res://scenes/game/gfx/level.tscn" id="1_tmagi"]
+[ext_resource type="Script" uid="uid://4epbk0f8v6ay" path="res://addons/virtual_joystick/scripts/virtual_joystick.gd" id="2_b33qm"]
+[ext_resource type="Texture2D" uid="uid://bc6paavcnnwf6" path="res://addons/virtual_joystick/sprites/stick_pressed.png" id="3_4o5qe"]
+[ext_resource type="Texture2D" uid="uid://ctc1p3rxbk71u" path="res://imports/textures/input_buttons/button_xbox_digital_a_2.png" id="4_471hh"]
+[ext_resource type="Texture2D" uid="uid://c074uhe0nvtr" path="res://imports/textures/input_buttons/button_xbox_digital_b_2.png" id="5_8ttdy"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rrfb2"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_7m4xk"]
+sky_material = SubResource("ProceduralSkyMaterial_rrfb2")
+
+[sub_resource type="Environment" id="Environment_yisb2"]
+background_mode = 2
+sky = SubResource("Sky_7m4xk")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="MatchClient" type="MatchClient"]
+_import_path = NodePath("")
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+script = ExtResource("1_sv5l7")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_yisb2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Level" parent="." instance=ExtResource("1_tmagi")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.00698124, -0.819132, 0.573562, 0, 0.573576, 0.819152, -0.999976, 0.0057187, -0.00400427, 35, 30, 0)
+current = true
+fov = 70.0
+
+[node name="TeamManager" type="Node3D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Joystick" type="Node2D" parent="CanvasLayer"]
+position = Vector2(92, -90)
+script = ExtResource("2_b33qm")
+screen_padding = Vector2(60, 60)
+stick_pressed = ExtResource("3_4o5qe")
+
+[node name="Pass" type="TouchScreenButton" parent="CanvasLayer"]
+position = Vector2(526, 319)
+scale = Vector2(0.15, 0.15)
+texture_normal = ExtResource("4_471hh")
+
+[node name="Shoot" type="TouchScreenButton" parent="CanvasLayer"]
+position = Vector2(648, 252)
+scale = Vector2(0.15, 0.15)
+texture_normal = ExtResource("5_8ttdy")
+
+[connection signal="analogic_change" from="CanvasLayer/Joystick" to="." method="_on_joystick_analogic_change"]
+[connection signal="analogic_just_pressed" from="CanvasLayer/Joystick" to="." method="_on_joystick_analogic_just_pressed"]
+[connection signal="analogic_released" from="CanvasLayer/Joystick" to="." method="_on_joystick_analogic_released"]

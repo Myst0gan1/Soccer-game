@@ -1,0 +1,481 @@
+[gd_scene load_steps=31 format=3 uid="uid://dv4bvbl4jw26c"]
+
+[ext_resource type="Texture2D" uid="uid://bjqjelf3wk02k" path="res://imports/textures/global/8b12059fb898b5a752b28b13db6fb51ee977d467.png" id="2_1g8jr"]
+[ext_resource type="Texture2D" uid="uid://em84tbysq6f0" path="res://imports/textures/global/Coin Icon.png" id="2_8ekit"]
+[ext_resource type="PackedScene" uid="uid://cnpq13ptdift7" path="res://scenes/ui/chamfered_rect.tscn" id="2_fe2o3"]
+[ext_resource type="Script" path="res://scripts/MainMenu.cs" id="2_l3mo0"]
+[ext_resource type="FontFile" uid="uid://dh4gaaqxn1b0x" path="res://imports/fonts/BigShoulders_18pt-SemiBold.ttf" id="2_m1kxf"]
+[ext_resource type="Texture2D" uid="uid://br6gxtjcodsuw" path="res://imports/textures/global/Money icon 2.png" id="3_n4uci"]
+[ext_resource type="Texture2D" uid="uid://d0pk7ynw33xsp" path="res://imports/textures/global/profile.png" id="5_ayp64"]
+[ext_resource type="Texture2D" uid="uid://db6ovjqpjje" path="res://imports/textures/main_menu/story_mode.png" id="5_x2yvf"]
+[ext_resource type="Shader" path="res://lookdev/shaders/chamfered_corner.gdshader" id="7_ayp64"]
+[ext_resource type="Texture2D" uid="uid://c4da8kc4vwcfc" path="res://imports/textures/global/Noise.png" id="8_y2j7i"]
+[ext_resource type="Script" path="res://scripts/utils/ScaledTextureRect.cs" id="10_y1h5l"]
+[ext_resource type="Texture2D" uid="uid://yglt203p5aqk" path="res://imports/textures/main_menu/quick_match.png" id="11_y1h5l"]
+[ext_resource type="Texture2D" uid="uid://bb2yuulqgadqs" path="res://imports/textures/main_menu/online_multiplayer.png" id="12_pw24t"]
+[ext_resource type="Texture2D" uid="uid://dqthpspjbsbni" path="res://imports/textures/main_menu/friendlies.png" id="13_5dct7"]
+[ext_resource type="Texture2D" uid="uid://dyppip22wavau" path="res://imports/textures/main_menu/settings.png" id="14_ayp64"]
+[ext_resource type="Texture2D" uid="uid://02p8a61j6hjv" path="res://imports/textures/main_menu/league.png" id="14_qilvv"]
+[ext_resource type="Texture2D" uid="uid://cpp6y46u5njbu" path="res://imports/textures/main_menu/events.png" id="15_jbte4"]
+[ext_resource type="Texture2D" uid="uid://ka2m460cmq8r" path="res://imports/textures/main_menu/shop.png" id="15_y2j7i"]
+[ext_resource type="Texture2D" uid="uid://ed55027in2oj" path="res://imports/textures/main_menu/share.png" id="16_y1h5l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kkar0"]
+bg_color = Color(0, 0, 0, 0.329412)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_877pj"]
+content_margin_left = 50.0
+content_margin_top = 50.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yd471"]
+bg_color = Color(0.117647, 0.521569, 0.996078, 1)
+border_width_left = 9
+border_width_top = 5
+border_width_right = 9
+border_width_bottom = 50
+border_color = Color(0.00784314, 0.0784314, 0.164706, 1)
+border_blend = true
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 55
+corner_radius_bottom_left = 55
+corner_detail = 20
+
+[sub_resource type="Theme" id="Theme_ayp64"]
+Button/font_sizes/font_size = 40
+Button/fonts/font = ExtResource("2_m1kxf")
+Button/styles/normal = SubResource("StyleBoxFlat_kkar0")
+HBoxContainer/constants/separation = 15
+Label/font_sizes/font_size = 70
+Label/fonts/font = ExtResource("2_m1kxf")
+Label/styles/normal = SubResource("StyleBoxFlat_877pj")
+Panel/styles/panel = SubResource("StyleBoxFlat_yd471")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y2j7i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y2j7i"]
+resource_local_to_scene = true
+shader = ExtResource("7_ayp64")
+shader_parameter/cut_size = 130.0
+shader_parameter/chamfer_smoothness = 2.0
+shader_parameter/bevel_angle = 0.7
+shader_parameter/bg_color = Color(0.121569, 0.529412, 1, 1)
+shader_parameter/enable_texture_overlay = false
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(600, 600)
+shader_parameter/overlay_texture = ExtResource("8_y2j7i")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8ekit"]
+resource_local_to_scene = true
+shader = ExtResource("7_ayp64")
+shader_parameter/cut_size = 130.0
+shader_parameter/chamfer_smoothness = 2.0
+shader_parameter/bevel_angle = 0.7
+shader_parameter/bg_color = Color(0.121569, 0.529412, 1, 1)
+shader_parameter/enable_texture_overlay = true
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(600, 600)
+shader_parameter/overlay_texture = ExtResource("8_y2j7i")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n4uci"]
+resource_local_to_scene = true
+shader = ExtResource("7_ayp64")
+shader_parameter/cut_size = 130.0
+shader_parameter/chamfer_smoothness = 2.0
+shader_parameter/bevel_angle = 0.7
+shader_parameter/bg_color = Color(0.121569, 0.529412, 1, 1)
+shader_parameter/enable_texture_overlay = true
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(600, 600)
+shader_parameter/overlay_texture = ExtResource("8_y2j7i")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_877pj"]
+resource_local_to_scene = true
+shader = ExtResource("7_ayp64")
+shader_parameter/cut_size = 130.0
+shader_parameter/chamfer_smoothness = 2.0
+shader_parameter/bevel_angle = 0.7
+shader_parameter/bg_color = Color(0.121569, 0.529412, 1, 1)
+shader_parameter/enable_texture_overlay = true
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(600, 600)
+shader_parameter/overlay_texture = ExtResource("8_y2j7i")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ayp64"]
+resource_local_to_scene = true
+shader = ExtResource("7_ayp64")
+shader_parameter/cut_size = 130.0
+shader_parameter/chamfer_smoothness = 2.0
+shader_parameter/bevel_angle = 0.7
+shader_parameter/bg_color = Color(0.121569, 0.529412, 1, 1)
+shader_parameter/enable_texture_overlay = true
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(600, 600)
+shader_parameter/overlay_texture = ExtResource("8_y2j7i")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y1h5l"]
+resource_local_to_scene = true
+shader = ExtResource("7_ayp64")
+shader_parameter/cut_size = 130.0
+shader_parameter/chamfer_smoothness = 2.0
+shader_parameter/bevel_angle = 0.7
+shader_parameter/bg_color = Color(0.121569, 0.529412, 1, 1)
+shader_parameter/enable_texture_overlay = true
+shader_parameter/texture_opacity = 0.5
+shader_parameter/is_shadow = false
+shader_parameter/shadow_blur = 8.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/rect_size = Vector2(600, 600)
+shader_parameter/overlay_texture = ExtResource("8_y2j7i")
+
+[node name="MainUI" type="Control" node_paths=PackedStringArray("scrollContainer", "menuButtons")]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ayp64")
+script = ExtResource("2_l3mo0")
+scrollContainer = NodePath("MarginContainer/VBoxContainer/ScrollContainer")
+menuButtons = [NodePath("MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/StoryMode"), NodePath("MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/QuickMatch"), NodePath("MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/OnlineMultiplayer"), NodePath("MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/Friendlies"), NodePath("MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/League"), NodePath("MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/Events")]
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_right = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_1g8jr")
+expand_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_y2j7i")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 80
+alignment = 2
+
+[node name="Coins" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "340,000"
+icon = ExtResource("2_8ekit")
+expand_icon = true
+
+[node name="Fiat" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "N60,000"
+icon = ExtResource("3_n4uci")
+expand_icon = true
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 80
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Hello, Ude"
+icon = ExtResource("5_ayp64")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 650)
+layout_mode = 2
+mouse_filter = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = -10
+alignment = 1
+
+[node name="StoryMode" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" instance=ExtResource("2_fe2o3")]
+material = SubResource("ShaderMaterial_y2j7i")
+layout_mode = 2
+size_flags_vertical = 4
+CutSize = 135.0
+OverlayTexture = ExtResource("8_y2j7i")
+Color = Color(0.117647, 0.52549, 1, 1)
+ShadowColor = Color(0, 0, 0, 0.156863)
+ShadowDistance = 80.0
+ShadowAngle = 305.0
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/StoryMode"]
+layout_mode = 1
+offset_right = 85.0
+offset_bottom = 91.0
+text = "STORY 
+MODE"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/StoryMode"]
+custom_minimum_size = Vector2(288, 0)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -288.0
+offset_top = -365.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.06849, 1.06849)
+pivot_offset = Vector2(288, 365)
+texture = ExtResource("5_x2yvf")
+expand_mode = 5
+script = ExtResource("10_y1h5l")
+RelativeScale = 0.65
+
+[node name="QuickMatch" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" instance=ExtResource("2_fe2o3")]
+material = SubResource("ShaderMaterial_8ekit")
+layout_mode = 2
+size_flags_vertical = 4
+CutSize = 135.0
+OverlayTexture = ExtResource("8_y2j7i")
+Color = Color(0.117647, 0.52549, 1, 1)
+ShadowColor = Color(0, 0, 0, 0.156863)
+ShadowDistance = 80.0
+ShadowAngle = 305.0
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/QuickMatch"]
+layout_mode = 1
+offset_right = 85.0
+offset_bottom = 91.0
+text = "QUICK
+MATCH"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/QuickMatch"]
+custom_minimum_size = Vector2(288, 330)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -288.0
+offset_top = -363.789
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.07205, 1.07205)
+pivot_offset = Vector2(288, 363.789)
+texture = ExtResource("11_y1h5l")
+expand_mode = 5
+script = ExtResource("10_y1h5l")
+RelativeScale = 0.65
+
+[node name="OnlineMultiplayer" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" instance=ExtResource("2_fe2o3")]
+material = SubResource("ShaderMaterial_n4uci")
+layout_mode = 2
+size_flags_vertical = 4
+CutSize = 135.0
+OverlayTexture = ExtResource("8_y2j7i")
+Color = Color(0.117647, 0.52549, 1, 1)
+ShadowColor = Color(0, 0, 0, 0.156863)
+ShadowDistance = 80.0
+ShadowAngle = 305.0
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/OnlineMultiplayer"]
+layout_mode = 1
+offset_right = 85.0
+offset_bottom = 91.0
+text = "ONLINE
+MULTIPLAYER"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/OnlineMultiplayer"]
+custom_minimum_size = Vector2(288, 0)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -288.0
+offset_top = -347.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.12392, 1.12392)
+pivot_offset = Vector2(288, 347)
+texture = ExtResource("12_pw24t")
+expand_mode = 5
+script = ExtResource("10_y1h5l")
+RelativeScale = 0.65
+
+[node name="Friendlies" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" instance=ExtResource("2_fe2o3")]
+material = SubResource("ShaderMaterial_877pj")
+layout_mode = 2
+size_flags_vertical = 4
+CutSize = 135.0
+OverlayTexture = ExtResource("8_y2j7i")
+Color = Color(0.117647, 0.52549, 1, 1)
+ShadowColor = Color(0, 0, 0, 0.156863)
+ShadowDistance = 80.0
+ShadowAngle = 305.0
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/Friendlies"]
+layout_mode = 1
+offset_right = 85.0
+offset_bottom = 91.0
+text = "FRIENDLIES"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/Friendlies"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -288.0
+offset_top = -365.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.06849, 1.06849)
+pivot_offset = Vector2(288, 365)
+texture = ExtResource("13_5dct7")
+expand_mode = 5
+script = ExtResource("10_y1h5l")
+RelativeScale = 0.65
+
+[node name="League" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" instance=ExtResource("2_fe2o3")]
+material = SubResource("ShaderMaterial_ayp64")
+layout_mode = 2
+size_flags_vertical = 4
+CutSize = 135.0
+OverlayTexture = ExtResource("8_y2j7i")
+Color = Color(0.117647, 0.52549, 1, 1)
+ShadowColor = Color(0, 0, 0, 0.156863)
+ShadowDistance = 80.0
+ShadowAngle = 305.0
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/League"]
+layout_mode = 1
+offset_right = 85.0
+offset_bottom = 91.0
+text = "SUPERBALL
+LEAGUE"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/League"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -288.0
+offset_top = -365.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.06849, 1.06849)
+pivot_offset = Vector2(288, 365)
+texture = ExtResource("14_qilvv")
+expand_mode = 5
+script = ExtResource("10_y1h5l")
+RelativeScale = 0.65
+
+[node name="Events" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" instance=ExtResource("2_fe2o3")]
+material = SubResource("ShaderMaterial_y1h5l")
+layout_mode = 2
+size_flags_vertical = 4
+CutSize = 135.0
+OverlayTexture = ExtResource("8_y2j7i")
+Color = Color(0.117647, 0.52549, 1, 1)
+ShadowColor = Color(0, 0, 0, 0.156863)
+ShadowDistance = 80.0
+ShadowAngle = 305.0
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/Events"]
+layout_mode = 1
+offset_right = 85.0
+offset_bottom = 91.0
+text = "EVENTS"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer/Events"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -288.0
+offset_top = -365.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.06849, 1.06849)
+pivot_offset = Vector2(288, 365)
+texture = ExtResource("15_jbte4")
+expand_mode = 5
+script = ExtResource("10_y1h5l")
+RelativeScale = 0.65
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="Settings" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+icon = ExtResource("14_ayp64")
+
+[node name="Shop" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+icon = ExtResource("15_y2j7i")
+
+[node name="Share" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+icon = ExtResource("16_y1h5l")
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2

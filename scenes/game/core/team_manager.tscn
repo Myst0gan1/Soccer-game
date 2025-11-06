@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://cjyyd52udqfsy"]
+
+[ext_resource type="Script" uid="uid://du10r0b17lo27" path="res://scripts/ui/team_mgr.gd" id="1_iwgl0"]
+
+[node name="TeamManager" type="TeamManager"]
+script = ExtResource("1_iwgl0")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/PanelContainer"]
+layout_mode = 2
